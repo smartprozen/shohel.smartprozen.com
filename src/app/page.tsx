@@ -1,5 +1,23 @@
 import type { Metadata } from 'next';
-import { ArrowDownRight, ArrowUpRight, Check, Code2, Database, Layers, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  Code2,
+  Database,
+  GitBranch,
+  KeyRound,
+  Layers,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Rocket,
+  Server,
+  ShieldCheck,
+  Terminal,
+  Workflow,
+} from 'lucide-react';
 import { ContactForm } from '@/components/ContactForm';
 import { ProjectCard } from '@/components/ProjectCard';
 import { ServiceIcon } from '@/components/ServiceIcon';
@@ -7,6 +25,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { phoneHref, whatsappHref } from '@/lib/format';
 import { getPublishedProjects, getPublishedServices, getSettings, getSkills } from '@/lib/queries';
+import { DEVOPS_CATEGORY_PREFIX, DEVOPS_SKILL_GROUPS } from '@/lib/seed-content';
 import type { Skill } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -18,6 +37,40 @@ export async function generateMetadata(): Promise<Metadata> {
     description: settings.meta_description || settings.hero_description,
   };
 }
+
+const DEVOPS_ICONS = {
+  workflow: Workflow,
+  shield: KeyRound,
+  server: Server,
+  terminal: Terminal,
+} as const;
+
+const DEPLOYMENT_STEPS = [
+  {
+    num: '01',
+    icon: GitBranch,
+    title: 'Code Push',
+    text: 'Git and GitHub branching workflows keep every change reviewable and ready to ship.',
+  },
+  {
+    num: '02',
+    icon: Workflow,
+    title: 'Automated CI/CD',
+    text: 'GitHub Actions builds, tests and triggers release builds on every push.',
+  },
+  {
+    num: '03',
+    icon: ShieldCheck,
+    title: 'Secure Auth',
+    text: 'SSH keys, GitHub PAT and cPanel API tokens stay in GitHub encrypted secrets, never in source code.',
+  },
+  {
+    num: '04',
+    icon: Rocket,
+    title: 'Live Deploy',
+    text: 'rsync over SSH ships only the needed files with safe excludes, then post-deploy scripts run.',
+  },
+];
 
 function groupSkills(skills: Skill[]) {
   const groups: { category: string; items: Skill[] }[] = [];
@@ -37,7 +90,13 @@ export default function HomePage() {
   const projects = getPublishedProjects();
   const services = getPublishedServices();
   const skills = getSkills();
-  const skillGroups = groupSkills(skills);
+  const devopsGroups = DEVOPS_SKILL_GROUPS.map((group) => ({
+    ...group,
+    items: skills.filter((skill) => skill.category === `${DEVOPS_CATEGORY_PREFIX}${group.label}`),
+  }));
+  const hasDevops = devopsGroups.some((group) => group.items.length > 0);
+  const regularSkills = skills.filter((skill) => !skill.category.startsWith(DEVOPS_CATEGORY_PREFIX));
+  const skillGroups = groupSkills(regularSkills);
   const techCount = skills.length;
 
   const emails = [settings.email_primary, settings.email_secondary].filter(Boolean);
@@ -60,6 +119,9 @@ export default function HomePage() {
     'Firebase',
     'E-commerce',
     'CMS',
+    'GitHub Actions',
+    'CI/CD',
+    'SSH / rsync',
   ];
 
   return (
@@ -288,6 +350,10 @@ export default function HomePage() {
         <section id="about" className="section section--about">
           <div className="container about-grid">
             <div className="about-copy">
+              <figure className="about-portrait">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/me.jpg" alt="Portrait of Mohammed Shohel" width={320} height={400} />
+              </figure>
               <span className="eyebrow eyebrow--dark">03 — About me</span>
               <h2 className="section-title">{settings.about_title}</h2>
               <p className="about-lead">{settings.about_lead}</p>
@@ -336,6 +402,39 @@ export default function HomePage() {
                     </ul>
                   </div>
                 ))}
+
+                {hasDevops ? (
+                  <div className="tool-group tool-group--devops">
+                    <h4>DevOps &amp; Deployment Automation</h4>
+                    <div className="devops-grid">
+                      {devopsGroups
+                        .filter((group) => group.items.length > 0)
+                        .map((group) => {
+                          const Icon = DEVOPS_ICONS[group.icon];
+                          return (
+                            <div className="devops-card" key={group.label}>
+                              <div className="devops-card__head">
+                                <span className="devops-card__icon" aria-hidden="true">
+                                  <Icon size={14} />
+                                </span>
+                                <h5>{group.label}</h5>
+                              </div>
+                              <ul>
+                                {group.items.map((skill) => (
+                                  <li key={skill.id} className="skill-pill">
+                                    {skill.name}
+                                    <span className="skill-pill__bar" aria-hidden="true">
+                                      <i style={{ width: `${Math.min(100, Math.max(0, skill.level))}%` }} />
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                    </div>
+                  </div>
+                ) : null}
               </div>
 
               <div className="toolbox__foot">
@@ -345,6 +444,40 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
+          </div>
+
+          <div className="container">
+            <section className="pipeline" aria-labelledby="deployment-workflow-title">
+              <div className="pipeline__head">
+                <span className="eyebrow eyebrow--lime">DevOps &amp; deployment automation</span>
+                <h2 className="pipeline__title" id="deployment-workflow-title">
+                  How I Automate Deployments
+                </h2>
+                <p className="pipeline__intro">
+                  From a Git push to a live server, every release follows the same repeatable pipeline: automated builds,
+                  secure authentication and clean server deploys with zero hardcoded secrets.
+                </p>
+              </div>
+              <ol className="pipeline__steps">
+                {DEPLOYMENT_STEPS.map((step) => {
+                  const StepIcon = step.icon;
+                  return (
+                    <li className="pipeline-step" key={step.num}>
+                      <div className="pipeline-step__top">
+                        <span className="pipeline-step__num" aria-hidden="true">
+                          {step.num}
+                        </span>
+                        <span className="pipeline-step__icon" aria-hidden="true">
+                          <StepIcon size={18} />
+                        </span>
+                      </div>
+                      <h3>{step.title}</h3>
+                      <p>{step.text}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
           </div>
         </section>
 

@@ -18,7 +18,7 @@ export function ProjectCard({ project, wide = false }: { project: Project; wide?
         <p className="work-card__tagline">{project.tagline || project.summary}</p>
         <div className="work-card__footer">
           <ul className="tag-list" aria-label="Tech stack">
-            {project.tech.slice(0, 4).map((tag) => (
+            {project.tech.slice(0, 6).map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
           </ul>
