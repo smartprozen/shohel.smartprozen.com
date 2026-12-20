@@ -1,0 +1,177 @@
+export const DEFAULT_SETTINGS: Record<string, string> = {
+  site_name: 'Mohammed Shohel',
+  logo_text: 'shohel',
+  role: 'Full-stack web developer',
+  meta_title: 'Mohammed Shohel — Full-Stack Web Developer',
+  meta_description:
+    'Mohammed Shohel is a full-stack web developer from Chattogram, Bangladesh. He builds websites, online shops, food ordering platforms and admin panels.',
+
+  hero_eyebrow: 'Full-stack developer · Chattogram, Bangladesh',
+  hero_title: 'I turn ideas into',
+  hero_highlight: 'web products that work.',
+  hero_description:
+    "I'm Mohammed Shohel, a full-stack developer. I design, build and ship fast, reliable websites, online shops and admin panels, from first idea to launch.",
+  availability: 'Available for new projects',
+  hero_note: 'Websites · Online shops · Admin panels · CMS',
+
+  about_title: 'A developer who cares about the whole product.',
+  about_lead:
+    "I'm Mohammed Shohel. I build complete web products: the customer-facing site, the admin panel behind it and the database that connects them.",
+  about_body:
+    "My work includes online shops, food ordering platforms and custom business tools. I focus on clear layouts, quick load times and systems that are easy for a business to run every day.\n\nI work from West Nasirabad, Paharali, Chattogram. I enjoy turning a rough idea into a working product, then improving it with real feedback.",
+  about_facts: 'Based in Chattogram, Bangladesh\nWorking with clients anywhere\nClear updates at every step',
+
+  email_primary: 'smartprozen@gmail.com',
+  email_secondary: 'mohammedshohel.inf@gmail.com',
+  phone_primary: '01558123567',
+  phone_secondary: '01875385858',
+  address: 'West Nasirabad, Paharali, Chattogram',
+  whatsapp: '01558123567',
+  contact_note: 'Have a project in mind or a problem to solve? Send a few lines about it. I usually reply within one working day.',
+
+  social_github: '',
+  social_linkedin: '',
+  social_facebook: '',
+  social_youtube: '',
+
+  footer_text: 'I build websites, online shops and admin tools that help businesses grow.',
+
+  work_title: 'Work that ships and keeps working.',
+  work_intro: 'A few live products I have designed and built. Open any project to see how it works.',
+  services_title: 'From first idea to a live product.',
+  services_intro:
+    'I take care of the parts that make a website useful: the look, the logic, the data and the tools behind it.',
+  contact_title: "Let's build something useful.",
+  contact_intro: 'Tell me what you need. I will read your message and get back to you.',
+  skills_intro: 'Tools I use to design, build and ship web products.',
+};
+
+export const SEED_PROJECTS = [
+  {
+    title: 'Chal Bazar Pro',
+    slug: 'chal-bazar-pro',
+    category: 'E-commerce · Online shop',
+    tagline: 'An online rice shop with mill-gate prices and home delivery.',
+    summary:
+      'Chal Bazar Pro brings premium Bangladeshi rice online. Customers can browse varieties, compare prices and order home delivery across Chattogram and Bangladesh.',
+    description:
+      "Chal Bazar Pro is an online shop for premium Bangladeshi rice. It serves retail and wholesale buyers from one clear storefront, with a bilingual interface in Bangla and English.\n\nCustomers can explore varieties such as Chinigura, Kalijira, Miniket, Nazirshail and BR-28, check current prices and place an order for home delivery.\n\nThe goal was simple: make buying rice online as easy as a quick chat, while keeping the shop's mill-gate pricing clear and honest.",
+    coverImage: '/projects/chal-logo.png',
+    coverAccent: 'green',
+    liveUrl: 'https://chal-bazar-pro.web.app/',
+    repoUrl: '',
+    tech: ['Firebase', 'E-commerce', 'Bangla + English', 'Responsive UI'],
+    featured: true,
+    sortOrder: 1,
+    published: true,
+  },
+  {
+    title: 'FreshNest Organic Grocery',
+    slug: 'freshnest-demo-shop',
+    category: 'E-commerce · Demo store',
+    tagline: 'A fresh grocery storefront built around speed and trust.',
+    summary:
+      'FreshNest is a demo online grocery shop. It pairs a clean product catalogue with a clear delivery promise and a smooth checkout flow.',
+    description:
+      'FreshNest Organic Grocery is a demo storefront that shows how an online shop can feel calm, clear and quick. Every part of the page works to answer one question: why should I buy my groceries here?\n\nThe storefront highlights organic sourcing, a 45-minute delivery promise, plastic-free packing and carbon-neutral routes. Products are grouped in a way that is easy to scan on a phone, and the checkout path stays short.\n\nIt is a public demo, so anyone can explore the layout, product pages and buying flow.',
+    coverImage: '',
+    coverAccent: 'amber',
+    liveUrl: 'https://demo-shop.smartprozen.com/',
+    repoUrl: '',
+    tech: ['Laravel', 'E-commerce', 'Responsive UI', 'UX Design'],
+    featured: true,
+    sortOrder: 2,
+    published: true,
+  },
+  {
+    title: 'Crush Cafe',
+    slug: 'crush-cafe',
+    category: 'Food ordering · Restaurant',
+    tagline: 'A food ordering site that turns cravings into orders.',
+    summary:
+      'Crush Cafe lets customers order chicken chaap, Arabian nun, waffle cones and shakes online, with delivery across Chattogram and local payment options.',
+    description:
+      'Crush Cafe is a food ordering website for a Chattogram restaurant. The menu is built to make people hungry: bold food photos, clear names and quick add-to-cart actions.\n\nCustomers can order dishes such as chicken chaap, Arabian nun and chicken waffle cones, then pay with cash on delivery, bKash or Nagad.\n\nThe site also includes an admin side to manage menu items, orders and daily operations, so the team can keep the shop running without touching code.',
+    coverImage: '',
+    coverAccent: 'berry',
+    liveUrl: 'https://crush-cafe.smartprozen.com/',
+    repoUrl: '',
+    tech: ['PHP', 'MySQL', 'Food Ordering', 'bKash & Nagad'],
+    featured: true,
+    sortOrder: 3,
+    published: true,
+  },
+];
+
+export const SEED_SERVICES = [
+  {
+    title: 'Full-stack web development',
+    description:
+      'Complete web apps built from the ground up. I plan the database, build the interface and connect every part so the product works as one.',
+    icon: 'code',
+    sortOrder: 1,
+    published: true,
+  },
+  {
+    title: 'E-commerce and online shops',
+    description:
+      'Product catalogues, carts, delivery options and mobile-friendly checkout that help people buy with ease, and help you sell more.',
+    icon: 'shopping-bag',
+    sortOrder: 2,
+    published: true,
+  },
+  {
+    title: 'Admin panels and CMS',
+    description:
+      'Clear dashboards to manage orders, content, users and reports. You stay in control of your business without waiting for a developer.',
+    icon: 'layout-dashboard',
+    sortOrder: 3,
+    published: true,
+  },
+  {
+    title: 'Payment and API integration',
+    description:
+      'Connect local payment methods, messaging tools and other services into one smooth flow, so daily work takes fewer steps.',
+    icon: 'plug',
+    sortOrder: 4,
+    published: true,
+  },
+];
+
+export const SEED_SKILLS = [
+  { name: 'HTML5', category: 'Frontend', level: 95, sortOrder: 1 },
+  { name: 'CSS3', category: 'Frontend', level: 92, sortOrder: 2 },
+  { name: 'JavaScript', category: 'Frontend', level: 90, sortOrder: 3 },
+  { name: 'React', category: 'Frontend', level: 82, sortOrder: 4 },
+  { name: 'Next.js', category: 'Frontend', level: 80, sortOrder: 5 },
+  { name: 'PHP', category: 'Backend', level: 92, sortOrder: 6 },
+  { name: 'Laravel', category: 'Backend', level: 84, sortOrder: 7 },
+  { name: 'Node.js', category: 'Backend', level: 78, sortOrder: 8 },
+  { name: 'REST APIs', category: 'Backend', level: 88, sortOrder: 9 },
+  { name: 'MySQL', category: 'Database', level: 88, sortOrder: 10 },
+  { name: 'SQLite', category: 'Database', level: 82, sortOrder: 11 },
+  { name: 'Firebase', category: 'Database', level: 80, sortOrder: 12 },
+  { name: 'Flutter', category: 'Mobile & tools', level: 76, sortOrder: 13 },
+  { name: 'Git', category: 'Mobile & tools', level: 86, sortOrder: 14 },
+  { name: 'cPanel', category: 'Mobile & tools', level: 82, sortOrder: 15 },
+];
+
+export const SERVICE_ICONS = [
+  { value: 'code', label: 'Code' },
+  { value: 'shopping-bag', label: 'Shopping bag' },
+  { value: 'layout-dashboard', label: 'Dashboard' },
+  { value: 'plug', label: 'Plug' },
+  { value: 'smartphone', label: 'Phone' },
+  { value: 'gauge', label: 'Speed' },
+  { value: 'palette', label: 'Palette' },
+  { value: 'wrench', label: 'Wrench' },
+] as const;
+
+export const COVER_ACCENTS = [
+  { value: 'lime', label: 'Lime' },
+  { value: 'green', label: 'Emerald' },
+  { value: 'amber', label: 'Amber' },
+  { value: 'berry', label: 'Berry' },
+  { value: 'sky', label: 'Sky' },
+  { value: 'violet', label: 'Violet' },
+] as const;
